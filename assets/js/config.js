@@ -7,7 +7,7 @@ window.BLAZE_CONFIG = {
   site: {
     name: "BLAZE SHOW",
     tagline: "Событие, которое запомнят",
-    url: "https://myleadmashine.github.io/blaze-show-site/",
+    url: "https://myleadmashine.github.io/BLAZE_SHOW_MAIN/",
     city: "Алматы",
     country: "Казахстан",
     instagramUrl: "https://www.instagram.com/blaze.kz/",

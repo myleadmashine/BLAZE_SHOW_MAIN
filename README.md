@@ -1,7 +1,7 @@
 # BLAZE SHOW — сайт и публикация
 
-**Репозиторий:** https://github.com/myleadmashine/blaze-show-site  
-**Публичный адрес:** https://myleadmashine.github.io/blaze-show-site/
+**Репозиторий:** https://github.com/myleadmashine/BLAZE_SHOW_MAIN  
+**Публичный адрес:** https://myleadmashine.github.io/BLAZE_SHOW_MAIN/
 
 Премиальный тёмно-золотой сайт шоу-программ BLAZE SHOW: hero-видео, батыры, пакеты, галерея, видеоотзывы, квиз на 5 вопросов и Shorts.
 

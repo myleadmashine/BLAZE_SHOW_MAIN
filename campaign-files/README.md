@@ -15,8 +15,8 @@ Use the reference sites' structure, not their facts: clear first-screen offer, p
 
 ## After merge to main
 GitHub Actions copies the editable files into the deployed site. Target URLs:
-- https://myleadmashine.github.io/blaze-show-site/campaigns/blaze-packages.html
-- https://myleadmashine.github.io/blaze-show-site/campaigns/bollywood.html
+- https://myleadmashine.github.io/BLAZE_SHOW_MAIN/campaigns/blaze-packages.html
+- https://myleadmashine.github.io/BLAZE_SHOW_MAIN/campaigns/bollywood.html
 
 The current live main site is not overwritten by these pages.
 
