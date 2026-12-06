@@ -305,19 +305,6 @@ p { margin: 0 0 1em; }
 .programs-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px; margin-top: 28px; color: var(--muted-2); font-size: 11px; }
 .discount-chip { color: var(--gold-light); border: 1px solid var(--line); padding: 8px 12px; }
 
-/* ---------- extras ---------- */
-.extras { background: linear-gradient(180deg, #12110f, var(--ink)); border-top: 1px solid var(--line); }
-.extras-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-.extra-card { display: flex; flex-direction: column; border: 1px solid var(--line); background: rgba(255,255,255,.02); min-height: 100%; }
-.extra-media { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #151412; }
-.extra-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
-.extra-card:hover .extra-media img { transform: scale(1.04); }
-.extra-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(16,16,16,.65), transparent 50%); }
-.extra-body { display: flex; flex-direction: column; flex: 1; padding: 22px; }
-.extra-body h3 { font-size: 27px; }
-.extra-body p { color: var(--muted); font-size: 12px; margin: 10px 0 18px; }
-.extra-price { margin-top: auto; color: var(--gold-light); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; font-weight: 800; }
-
 /* ---------- gallery ---------- */
 .gallery-section { background: var(--ink-soft); border-top: 1px solid var(--line); }
 .gallery-toolbar, .reviews-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 18px; }
@@ -576,7 +563,6 @@ textarea.field-input { min-height: 86px; resize: vertical; }
   .batyr-copy { order: 1; }
   .video-carousel-wide { width: min(560px, 100%); }
   .package-grid { grid-template-columns: 1fr; }
-  .extras-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .quiz-layout { grid-template-columns: 1fr; }
   .quiz-intro { position: static; }
   .quiz-card { min-height: 0; }
@@ -613,7 +599,6 @@ textarea.field-input { min-height: 86px; resize: vertical; }
   .vc-arrow { width: 38px; height: 48px; }
   .vc-title { font-size: 21px; }
   .section-pad { padding: 72px 0; }
-  .extras-grid { grid-template-columns: 1fr; }
   .accent-list { grid-template-columns: 1fr; }
   .gallery-card { flex-basis: min(78vw, 360px); }
   .review-card { flex-basis: min(82vw, 340px); }

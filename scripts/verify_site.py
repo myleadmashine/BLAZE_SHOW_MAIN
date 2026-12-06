@@ -22,7 +22,6 @@ FORBIDDEN = [
     "Рух",
     "Rukh",
     "RUKH",
-    "3qq20rqm23",
     "Wistia 01",
     "25 000",
     "375 000",
@@ -30,11 +29,16 @@ FORBIDDEN = [
     "BLAZE MOMENT",
     "BLAZE SIGNATURE",
     "BLAZE CELEBRATION",
+    "Усилить программу",
+    "усилить программу",
+    "Стоимость по запросу",
+    "стоимость по запросу",
 ]
 
 REQUIRED_IDS = [
     "xv1-sr-89ms",
     "wMjaOZtEwvs",
+    "3qq20rqm23",
     "fh3sidioha",
     "sx1i8mpjne",
     "oisn3re9ac",
@@ -86,8 +90,12 @@ def main() -> None:
     for price in ("299000", "899900", "2500000"):
         check(price in config, f"required package price missing: {price}")
     check("priceFrom: true" in config, "PLATINUM must be marked as price from")
+    check('whatsappNumber: "77002626425"' in config, "confirmed WhatsApp number is missing")
+    check('phoneLink: "tel:+77002626425"' in config, "confirmed phone link is missing")
 
     joined = "\n".join(path.read_text(encoding="utf-8", errors="ignore") for path in text_files())
+    check('id="extras"' not in joined, "legacy extras section must be removed")
+    check("extras-grid" not in joined, "legacy extras grid must be removed")
     for phrase in FORBIDDEN:
         check(phrase not in joined, f"forbidden legacy content found: {phrase}")
 

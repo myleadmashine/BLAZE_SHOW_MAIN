@@ -35,6 +35,11 @@ test('canonical config has exactly three packages with required prices', () => {
   assert.equal(byId.gold.priceFrom, false);
   assert.equal(byId.platinum.priceFrom, true);
   assert.equal(byId.gold.featured, true);
+  assert.equal(byId.silver.features.some(feature => feature.includes('3 танцевальных номера')), true);
+  assert.equal(byId.silver.features.some(feature => feature.includes('1 интерактив на выбор')), true);
+  assert.equal(byId.silver.features.some(feature => feature.includes('Карнавал')), true);
+  assert.equal(byId.gold.features.includes('1 интерактив в подарок'), true);
+  assert.equal(byId.gold.quizDescription.includes('1 интерактив в подарок'), true);
 });
 
 test('quiz has five steps and a 10 percent ceiling', () => {
@@ -56,6 +61,10 @@ test('media configuration contains all required videos and backgrounds', () => {
   assert.equal(cfg.videos.heroBackground.id, 'xv1-sr-89ms');
   assert.equal(cfg.videos.batyrBackground.id, 'wMjaOZtEwvs');
   assert.equal(cfg.videos.heroCarousel.length, 8);
+  assert.equal(cfg.videos.batyrCarousel.length, 4);
+  assert.equal(cfg.videos.batyrCarousel[0].id, '3qq20rqm23');
+  assert.equal(cfg.videos.batyrCarousel[0].provider, 'wistia');
+  assert.equal(/рух|rukh/i.test(cfg.videos.batyrCarousel[0].title), false);
   assert.equal(cfg.videos.shortsCarousel.length, 6);
   assert.deepEqual(Array.from(cfg.videos.heroCarousel, item => item.id), [
     'fh3sidioha', 'sx1i8mpjne', 'oisn3re9ac', '7bjmxjnqsf',
@@ -73,7 +82,7 @@ test('excluded Rukh material is absent everywhere', () => {
     ...walk(path.join(root, 'site-src')).filter(file => /\.(html|css|js)$/i.test(file)),
     ...walk(path.join(root, 'campaign-files')).filter(file => /\.(html|css|js)$/i.test(file))
   ];
-  const forbidden = ['Рух', 'Rukh', 'RUKH', '3qq20rqm23', 'Barocco', 'Baroque', 'The Art of the Moment', 'Live Show №1', 'Wistia 01', '25 000', '375 000', '750 000', 'BLAZE MOMENT', 'BLAZE SIGNATURE', 'BLAZE CELEBRATION'];
+  const forbidden = ['Рух', 'Rukh', 'RUKH', 'Barocco', 'Baroque', 'The Art of the Moment', 'Live Show №1', 'Wistia 01', '25 000', '375 000', '750 000', 'BLAZE MOMENT', 'BLAZE SIGNATURE', 'BLAZE CELEBRATION', 'Усилить программу', 'Стоимость по запросу'];
   for (const file of files) {
     const content = fs.readFileSync(file, 'utf8');
     for (const phrase of forbidden) {
@@ -141,9 +150,20 @@ test('deploy parts are sortable, within 10k chars and decode to XZ', () => {
   assert.deepEqual([...decoded.subarray(0, 6)], [0xfd, 0x37, 0x7a, 0x58, 0x5a, 0x00]);
 });
 
-test('no placeholder phone, WhatsApp, Telegram or analytics values are invented', () => {
-  assert.equal(/\+7\s*\(?7\d{2}/.test(JSON.stringify(cfg.contacts)), false);
+test('confirmed WhatsApp and phone are set; Telegram and analytics stay empty until configured', () => {
+  assert.equal(cfg.contacts.whatsappNumber, '77002626425');
+  assert.equal(cfg.contacts.phoneDisplay, '+7 700 262 64 25');
+  assert.equal(cfg.contacts.phoneLink, 'tel:+77002626425');
+  assert.equal(cfg.contacts.telegramUrl, '');
+  assert.equal(cfg.leadDelivery.telegram.enabled, false);
   for (const value of Object.values(cfg.analytics)) {
-    assert.equal(/^G-XXXX|^AW-XXXX|^000000|^XXXXXXXX/i.test(String(value)), false);
+    assert.equal(String(value), '');
   }
+});
+
+test('legacy extras section is fully removed', () => {
+  const html = read('site-src', 'index.html');
+  assert.doesNotMatch(html, /id="extras"|extras-grid|extra-card/);
+  assert.equal(cfg.extras, undefined);
+  assert.equal(cfg.texts.extras, undefined);
 });

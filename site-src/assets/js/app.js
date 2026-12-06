@@ -100,6 +100,16 @@
       else link.classList.add('is-hidden');
     });
 
+    $$('[data-contact="phone"]').forEach(link => {
+      if (cfg.contacts?.phoneDisplay && cfg.contacts?.phoneLink) {
+        link.href = cfg.contacts.phoneLink;
+        link.textContent = cfg.contacts.phoneDisplay;
+        link.classList.remove('is-hidden');
+      } else {
+        link.classList.add('is-hidden');
+      }
+    });
+
     $$('[data-contact="whatsapp"]').forEach(link => {
       const href = waLink('');
       if (href) {
@@ -209,30 +219,6 @@
     state.discount = clamp(Number(value) || 0, 0, Number(cfg.quiz?.maxDiscount) || 10);
     refreshPackagePrices();
     document.dispatchEvent(new CustomEvent('blaze:discount', { detail: { discount: state.discount } }));
-  }
-
-  /* ---------------- extras ---------------- */
-  function renderExtras() {
-    const grid = $('#extras-grid');
-    const section = $('#extras');
-    if (!grid || !section) return;
-    if (cfg.extras?.enabled === false) { section.classList.add('is-hidden'); return; }
-    const items = (cfg.extras?.items || []).filter(item => item.enabled !== false);
-    if (!items.length) {
-      grid.innerHTML = `<p class="section-note">${esc(cfg.texts?.extras?.empty || 'Дополнительные форматы уточняются.')}</p>`;
-      return;
-    }
-    grid.innerHTML = items.map(item => `
-      <article class="extra-card">
-        <div class="extra-media">
-          ${item.media ? `<img src="${esc(item.media)}" alt="${esc(item.alt || item.name)}" loading="lazy" decoding="async">` : ''}
-        </div>
-        <div class="extra-body">
-          <h3>${esc(item.name)}</h3>
-          <p>${esc(item.description)}</p>
-          <span class="extra-price">${esc(item.priceLabel || 'Стоимость по запросу')}</span>
-        </div>
-      </article>`).join('');
   }
 
   /* ---------------- video players ---------------- */
@@ -861,7 +847,7 @@
   function setupReveal() {
     if (!('IntersectionObserver' in window)) return;
     if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
-    const targets = $$('.section-head, .package-card, .extra-card, .quiz-card, .shorts-carousel, .faq-list, .final-cta-inner');
+    const targets = $$('.section-head, .package-card, .quiz-card, .shorts-carousel, .faq-list, .final-cta-inner');
     targets.forEach(el => el.classList.add('reveal'));
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
@@ -894,7 +880,6 @@
     applyConfig();
     setupHeader();
     renderPackages();
-    renderExtras();
     setupCarousels();
     setupGallery();
     setupLightbox();

@@ -18,22 +18,31 @@ window.BLAZE_CONFIG = {
   },
 
   contacts: {
-    /* ВАЖНО: публикуйте только подтверждённый рабочий номер. Пока он не заполнен,
-       сайт честно предлагает скопировать заявку и не подменяет отправку. */
-    phoneDisplay: "",
-    phoneLink: "",
-    whatsappNumber: "",
+    /* Подтверждённый номер для связи и перехода в WhatsApp после заявки. */
+    phoneDisplay: "+7 700 262 64 25",
+    phoneLink: "tel:+77002626425",
+    whatsappNumber: "77002626425",
     telegramUrl: "",
     email: ""
   },
 
   leadDelivery: {
     /* URL Cloudflare Worker / Apps Script, который принимает POST { lead }.
-       Пока endpoint пуст, заявка формируется локально и передаётся в WhatsApp
-       только после того, как whatsappNumber будет заполнен. */
+       Если endpoint указан, он может переслать заявку в WhatsApp Cloud API
+       и Telegram. Пока endpoint пуст, заявка открывается в WhatsApp с готовым
+       текстом и, при настроенном Telegram-боте, дублируется в Telegram. */
     endpoint: "",
     producerLabel: "Продюсер BLAZE SHOW",
-    timeoutMs: 12000
+    timeoutMs: 12000,
+
+    /* Прямая отправка в Telegram через Bot API.
+       ВАЖНО: токен бота в публичном config.js виден всем. Используйте
+       отдельного бота только для заявок или перенесите отправку в endpoint. */
+    telegram: {
+      enabled: false,
+      botToken: "",
+      chatId: ""
+    }
   },
 
   texts: {
@@ -72,12 +81,6 @@ window.BLAZE_CONFIG = {
       silverCta: "Узнать подробнее",
       goldCta: "Узнать подробнее",
       platinumCta: "Обсудить Platinum"
-    },
-    extras: {
-      eyebrow: "ДОПОЛНИТЕЛЬНО",
-      title: "Усилить программу<br><em>можно отдельно.</em>",
-      note: "Стоимость дополнительных форматов согласовывается индивидуально и не входит в фиксированные пакеты.",
-      empty: "Дополнительные форматы появятся после подтверждения состава и стоимости."
     },
     gallery: {
       eyebrow: "ФОТОГАЛЕРЕЯ",
@@ -125,13 +128,14 @@ window.BLAZE_CONFIG = {
         badge: "ЛЁГКИЙ АКЦЕНТ",
         price: 299000,
         priceFrom: false,
-        description: "Три танцевальных номера для яркого акцента в программе вечера.",
+        description: "Три танцевальных номера или один интерактив на выбор — для яркого акцента в программе вечера.",
         features: [
           "3 танцевальных номера",
+          "или 1 интерактив на выбор: Flash Table (формат 1), Flash Table (формат 2) или «Карнавал»",
           "Согласование последовательности",
           "Подбор выступлений под тайминг мероприятия"
         ],
-        quizDescription: "3 танцевальных номера",
+        quizDescription: "3 танцевальных номера или 1 интерактив на выбор",
         cta: "Узнать подробнее",
         featured: false,
         enabled: true
@@ -148,10 +152,10 @@ window.BLAZE_CONFIG = {
           "Торжественный выход кудалар",
           "Сопровождение кудалар",
           "2 танцевальных номера",
-          "1 интерактив",
+          "1 интерактив в подарок",
           "Согласование сценария и тайминга"
         ],
-        quizDescription: "2 танцевальных номера + 1 интерактив + 4 батыра + выход и сопровождение кудалар",
+        quizDescription: "2 танцевальных номера + 1 интерактив в подарок + 4 батыра + выход и сопровождение кудалар",
         cta: "Узнать подробнее",
         featured: true,
         enabled: true
@@ -175,57 +179,6 @@ window.BLAZE_CONFIG = {
         cta: "Обсудить Platinum",
         featured: false,
         enabled: true
-      }
-    ]
-  },
-
-  extras: {
-    enabled: true,
-    items: [
-      {
-        id: "flash-table-1",
-        name: "Flash Table — формат 1",
-        description: "Интерактив за столами, который вовлекает гостей в действие без длинной подготовки.",
-        priceLabel: "Стоимость по запросу",
-        media: "assets/media/poster-hero-07.webp",
-        alt: "Flash Table Blaze Show",
-        enabled: true
-      },
-      {
-        id: "flash-table-2",
-        name: "Flash Table — формат 2",
-        description: "Другой сценарий застольного интерактива под ритм и настроение вечера.",
-        priceLabel: "Стоимость по запросу",
-        media: "assets/media/poster-hero-03.webp",
-        alt: "Интерактив Flash Table на мероприятии",
-        enabled: true
-      },
-      {
-        id: "carnival",
-        name: "Карнавал",
-        description: "Яркий костюмированный блок с музыкой и вовлечением гостей в общее действие.",
-        priceLabel: "Стоимость по запросу",
-        media: "assets/media/poster-hero-05.webp",
-        alt: "Карнавал Blaze Show с гостями",
-        enabled: true
-      },
-      {
-        id: "extra-interactives",
-        name: "Дополнительные интерактивы",
-        description: "Подбираются под формат события и сценарий ведущего.",
-        priceLabel: "Стоимость по запросу",
-        media: "",
-        alt: "",
-        enabled: false
-      },
-      {
-        id: "ceremony",
-        name: "Церемониальные услуги",
-        description: "Регистрация и церемониальные форматы — после подтверждения состава.",
-        priceLabel: "Стоимость по запросу",
-        media: "",
-        alt: "",
-        enabled: false
       }
     ]
   },
@@ -262,6 +215,7 @@ window.BLAZE_CONFIG = {
       enabled: true
     },
     batyrCarousel: [
+      { provider: "wistia", id: "3qq20rqm23", title: "Полное шоу: вывод невесты, батыры и танцы", caption: "Полная программа Blaze Show", poster: "assets/media/poster-batyr-long.webp", aspectRatio: "9 / 16", enabled: true },
       { provider: "youtube", id: "wMjaOZtEwvs", title: "Торжественный выход батыров", caption: "Встреча гостей и выход кудалар", poster: "assets/media/bg-batyr.webp", aspectRatio: "16 / 9", enabled: true },
       { provider: "wistia", id: "owz7uufpqn", title: "Торжественный выход", caption: "Фрагмент программы Blaze Show", poster: "assets/media/poster-batyr-01.webp", aspectRatio: "9 / 16", enabled: true },
       { provider: "wistia", id: "4nnek73dvf", title: "Батыры и хостес", caption: "Встреча гостей", poster: "assets/media/poster-batyr-02.webp", aspectRatio: "16 / 9", enabled: true }
@@ -393,6 +347,9 @@ window.BLAZE_CONFIG = {
   },
 
   analytics: {
+    /* Вставьте сюда реальные идентификаторы — код подключения уже готов.
+       GA4: G-XXXXXXXXXX · Яндекс Метрика: номер счётчика (только цифры).
+       Аналитика загружается только после согласия в cookie-баннере. */
     ga4MeasurementId: "",
     googleAdsId: "",
     googleAdsConversionLabel: "",

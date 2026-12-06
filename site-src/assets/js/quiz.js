@@ -370,6 +370,28 @@
     ].join('\n');
   }
 
+  async function sendTelegramLead(lead) {
+    const telegram = cfg.leadDelivery?.telegram || {};
+    if (telegram.enabled !== true) return false;
+    const token = String(telegram.botToken || '').trim();
+    const chatId = String(telegram.chatId || '').trim();
+    if (!token || !chatId) return false;
+    try {
+      const response = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          chat_id: chatId,
+          text: leadText(lead),
+          disable_web_page_preview: true
+        })
+      });
+      return response.ok;
+    } catch (_) {
+      return false;
+    }
+  }
+
   async function submitLead(event) {
     event.preventDefault();
     if (state.submitting) return;
@@ -403,24 +425,19 @@
     state.lead = lead;
     state.popupBlocked = false;
 
-    let status = 'not-configured';
-    let message = cfg.quiz?.result?.noContact || 'Контакт для автоматической отправки пока не настроен. Скопируйте заявку или скачайте её — ответы не потеряются.';
-
+    let whatsappOpened = false;
     if (method === 'whatsapp') {
       const url = window.BlazeUI?.waLink(leadText(lead));
       if (url) {
-        const opened = window.open(url, '_blank', 'noopener');
-        if (!opened) state.popupBlocked = true;
-        status = 'whatsapp';
-        message = state.popupBlocked
-          ? 'Браузер заблокировал окно WhatsApp. Нажмите «Открыть WhatsApp с заявкой» ниже — текст уже готов.'
-          : 'WhatsApp открыт с готовым текстом заявки. Если окно не появилось, нажмите «Открыть WhatsApp с заявкой» ниже.';
+        if (/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)) {
+          whatsappOpened = true;
+          window.setTimeout(() => { window.location.href = url; }, 350);
+        } else {
+          const opened = window.open(url, '_blank', 'noopener');
+          whatsappOpened = Boolean(opened);
+          if (!opened) state.popupBlocked = true;
+        }
       }
-    }
-    if (method === 'telegram' && cfg.contacts?.telegramUrl) {
-      window.open(cfg.contacts.telegramUrl, '_blank', 'noopener');
-      status = 'telegram';
-      message = 'Telegram открыт. Отправьте готовое сообщение продюсеру BLAZE SHOW.';
     }
 
     state.submitting = true;
@@ -430,6 +447,10 @@
       submitButton.textContent = 'Формируем…';
     }
 
+    const telegramSent = await sendTelegramLead(lead);
+
+    let endpointSent = false;
+    let endpointFailed = false;
     const endpoint = String(cfg.leadDelivery?.endpoint || '').trim();
     if (endpoint) {
       const controller = new AbortController();
@@ -441,24 +462,32 @@
           body: JSON.stringify({ lead, site: 'blaze-show' }),
           signal: controller.signal
         });
-        if (response.ok) {
-          status = 'sent';
-          message = 'Заявка отправлена. Продюсер BLAZE SHOW свяжется с вами по указанному номеру.';
-        } else {
-          status = 'failed';
-          message = 'Сервер не принял заявку. Скопируйте её или отправьте в WhatsApp — ответы не потеряются.';
-        }
+        endpointSent = response.ok;
+        endpointFailed = !response.ok;
       } catch (_) {
-        status = 'failed';
-        message = 'Не удалось передать заявку автоматически. Скопируйте её или отправьте в WhatsApp — ответы не потеряются.';
+        endpointFailed = true;
       } finally {
         clearTimeout(timer);
       }
     }
 
+    let status = 'local';
+    if (endpointSent || (telegramSent && whatsappOpened)) status = 'sent';
+    else if (telegramSent) status = 'telegram';
+    else if (whatsappOpened) status = 'whatsapp';
+    else if (endpointFailed) status = 'failed';
+
+    const notes = [];
+    if (whatsappOpened) notes.push('WhatsApp открыт с готовым текстом заявки — нажмите «Отправить» в чате.');
+    else if (method === 'whatsapp') notes.push('Браузер заблокировал окно WhatsApp. Нажмите «Открыть WhatsApp с заявкой» ниже — текст уже готов.');
+    if (telegramSent) notes.push('Копия заявки отправлена в Telegram продюсера.');
+    if (endpointSent) notes.push('Заявка принята сервером.');
+    if (endpointFailed) notes.push('Сервер не принял заявку — используйте WhatsApp, Telegram или копию.');
+    if (!notes.length) notes.push(cfg.quiz?.result?.noContact || 'Контакт для автоматической отправки пока не настроен. Скопируйте заявку или скачайте её — ответы не потеряются.');
+
     state.submitting = false;
     state.deliveryStatus = status;
-    state.deliveryMessage = message;
+    state.deliveryMessage = notes.join(' ');
     state.step = totalSteps;
     clearStorage();
     renderResult();
