@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://myleadmashine.github.io/BLAZE_SHOW_MAIN/sitemap.xml

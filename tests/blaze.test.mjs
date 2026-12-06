@@ -167,3 +167,161 @@ test('legacy extras section is fully removed', () => {
   assert.equal(cfg.extras, undefined);
   assert.equal(cfg.texts.extras, undefined);
 });
+
+/* ------------------------------------------------------------------ */
+/* Bollywood campaign                                                   */
+/* ------------------------------------------------------------------ */
+
+function loadCampaignConfig() {
+  const sandbox = { window: {} };
+  vm.runInNewContext(
+    read('site-src', 'campaigns', 'bollywood-test', 'assets', 'bollywood-config.js'),
+    sandbox,
+    { filename: 'bollywood-config.js' }
+  );
+  return sandbox.window.BLAZE_BOLLYWOOD_CONFIG;
+}
+
+const campaign = loadCampaignConfig();
+const campaignDir = path.join(root, 'site-src', 'campaigns', 'bollywood-test');
+const campaignHtml = read('site-src', 'campaigns', 'bollywood-test', 'index.html');
+const campaignQuiz = read('site-src', 'campaigns', 'bollywood-test', 'assets', 'quiz.js');
+
+function campaignAssetExists(relative) {
+  return fs.existsSync(path.resolve(campaignDir, relative));
+}
+
+function walkCampaign() {
+  return walk(campaignDir);
+}
+
+test('campaign SEO title, description and canonical are exact', () => {
+  assert.ok(campaignHtml.includes('<title>Индийский флешмоб «Звёзды Болливуда» на свадьбу и праздник в Алматы | Blaze Show</title>'));
+  assert.ok(campaignHtml.includes('content="Закажите индийский флешмоб «Звёзды Болливуда» в Алматы. Яркое интерактивное шоу, участие гостей, Флеш-стол и Карнавал для свадьбы, Құдалық, юбилея и корпоратива."'));
+  assert.ok(campaignHtml.includes('<link rel="canonical" href="https://myleadmashine.github.io/BLAZE_SHOW_MAIN/campaigns/bollywood-test/">'));
+  assert.equal(campaign.seo.title, 'Индийский флешмоб «Звёзды Болливуда» на свадьбу и праздник в Алматы | Blaze Show');
+  assert.equal(campaign.seo.description, 'Закажите индийский флешмоб «Звёзды Болливуда» в Алматы. Яркое интерактивное шоу, участие гостей, Флеш-стол и Карнавал для свадьбы, Құдалық, юбилея и корпоратива.');
+});
+
+test('campaign has exactly five quiz steps and Bollywood is selected by default', () => {
+  assert.equal(campaign.quiz.steps.length, 5);
+  assert.deepEqual(
+    Array.from(campaign.quiz.steps, step => step.id),
+    ['eventType', 'eventDate', 'guestCount', 'interactives', 'venue']
+  );
+  const interactives = campaign.quiz.steps.find(step => step.id === 'interactives');
+  assert.deepEqual(Array.from(interactives.default), ['bollywood']);
+  assert.ok(interactives.options.some(option => option.id === 'flash-table-1'));
+  assert.ok(interactives.options.some(option => option.id === 'flash-table-2'));
+  assert.ok(interactives.options.some(option => option.id === 'carnival'));
+  assert.equal(campaign.quiz.contacts.title, 'Отлично! Подготовим программу под ваш праздник');
+  assert.equal(campaign.quiz.contacts.submit, 'Получить предложение');
+});
+
+test('campaign media order matches the approved queue', () => {
+  assert.equal(campaign.videos.heroBackground.id, 'xv1-sr-89ms');
+  assert.equal(campaign.videos.heroBackground.enabled, true);
+  assert.equal(campaign.videos.heroBackground.autoplay, undefined);
+  assert.deepEqual(Array.from(campaign.videos.main, item => item.id), ['fh3sidioha', '7bjmxjnqsf', 'gq4wfwzs3AQ']);
+  assert.deepEqual(Array.from(campaign.videos.interactives, item => item.id), ['Ssp64sYjEYU', 'zLb2h7RiM5g', 'qLxbHz4wwEg']);
+  assert.deepEqual(Array.from(campaign.videos.flashTable, item => item.id), ['oisn3re9ac', '90274gzmlr']);
+  assert.deepEqual(Array.from(campaign.videos.carnival, item => item.id), ['altx9zuxu2']);
+  assert.deepEqual(Array.from(campaign.reviews.items, item => item.id), ['sx1i8mpjne', 'ioph7lksed', 'ormmw7bfpu']);
+  assert.ok(campaignHtml.includes('id="hero-bg-mount"></div>'));
+  assert.doesNotMatch(campaignHtml, /<iframe|autoplay=1/);
+});
+
+test('campaign pricing is separate and unapproved prices stay hidden', () => {
+  assert.equal(campaign.pricing.hideUnapprovedPrices, true);
+  for (const field of ['bollywoodPrice', 'flashTableVariant1Price', 'flashTableVariant2Price', 'carnivalPrice']) {
+    assert.equal(campaign.pricing[field], null, `${field} must stay null`);
+  }
+  assert.equal(campaign.pricing.cta, 'Получить персональный расчёт');
+  assert.ok(campaign.pricing.depositText.includes('предоплата 10% закрепляет за вами конкретный временной слот'));
+  assert.ok(campaign.pricing.depositNote.includes('а не скидка'));
+  assert.equal(/Стоимость по запросу/i.test(JSON.stringify(campaign)), false);
+});
+
+test('campaign A/B variants share one canonical URL', () => {
+  assert.ok(campaign.hero.variants.A.headline.includes('Две семьи'));
+  assert.ok(campaign.hero.variants.B.headline.includes('Не оставляйте гостей зрителями'));
+  assert.equal((campaignHtml.match(/rel="canonical"/g) || []).length, 1);
+  assert.doesNotMatch(campaignHtml, /canonical[^>]*\?variant=/);
+  assert.equal(campaign.campaign.canonical, 'https://myleadmashine.github.io/BLAZE_SHOW_MAIN/campaigns/bollywood-test/');
+});
+
+test('WhatsApp message starts with the campaign marker and has every required field', () => {
+  assert.ok(campaignQuiz.includes("'ЗАЯВКА BLAZE SHOW'"));
+  for (const label of ['Имя', 'Телефон', 'WhatsApp', 'Мероприятие', 'Дата', 'Гостей', 'Интерактивы', 'Площадка', 'Город', 'UTM', 'Вариант страницы', 'Страница']) {
+    assert.ok(campaignQuiz.includes(label), `WhatsApp template is missing: ${label}`);
+  }
+  assert.doesNotMatch(campaignQuiz, /window\.open\(|location\.href\s*=\s*url/);
+  assert.ok(campaign.quiz.result.subtitle.includes('не отправляем заявку автоматически'));
+});
+
+test('campaign does not hardcode the central WhatsApp number or discount logic', () => {
+  const files = walkCampaign().filter(file => /\.(html|css|js|json|txt|md)$/i.test(file));
+  const joined = files.map(file => fs.readFileSync(file, 'utf8')).join('\n');
+  assert.equal(joined.includes('77002626425'), false);
+  assert.equal(/скидка 10|скидку 10|discountPercent|discountPerStep|Получить скидку/i.test(joined), false);
+  assert.equal(/api\.telegram\.org|botToken/i.test(joined), false);
+});
+
+test('campaign media files exist for every enabled card', () => {
+  const media = [
+    ...campaign.gallery.items.filter(item => item.enabled !== false).map(item => item.src),
+    ...campaign.stages.items.map(item => item.image),
+    ...campaign.videos.main.map(item => item.poster),
+    ...campaign.videos.interactives.map(item => item.poster),
+    ...campaign.videos.flashTable.map(item => item.poster),
+    ...campaign.videos.carnival.map(item => item.poster),
+    ...campaign.reviews.items.map(item => item.poster)
+  ];
+  for (const relative of media) {
+    assert.equal(campaignAssetExists(relative), true, `missing campaign media: ${relative}`);
+  }
+  for (const folder of ['bollywood', 'flash-table', 'carnival']) {
+    assert.equal(exists('site-src', 'assets', 'media', folder), true, `missing media folder: ${folder}`);
+  }
+});
+
+test('campaign data-cfg paths exist in campaign config', () => {
+  const paths = [...campaignHtml.matchAll(/data-cfg="([^"]+)"/g)].map(match => match[1]);
+  for (const value of paths) {
+    const resolved = value.split('.').reduce((acc, key) => (acc == null ? undefined : acc[key]), campaign);
+    assert.notEqual(resolved, undefined, `missing campaign data-cfg path: ${value}`);
+  }
+});
+
+test('Batyr tribe model is separate and intentionally empty until approval', () => {
+  const tribes = JSON.parse(read('site-src', 'campaigns', 'bollywood-test', 'data', 'ru-tribes.json'));
+  assert.ok(tribes.fields.groomTribe);
+  assert.ok(tribes.fields.brideTribe);
+  assert.equal(tribes.fields.groomTribe.label, 'Ру рода жениха');
+  assert.equal(tribes.fields.brideTribe.label, 'Ру рода невесты');
+  assert.deepEqual(tribes.options, []);
+  assert.equal(tribes.status, 'awaiting-producer-approval');
+});
+
+test('marketing package and crawl files exist', () => {
+  const files = [
+    '01-customer-analysis.md',
+    '02-positioning-and-usp.md',
+    '03-competitor-analysis.md',
+    '04-landing-checklist.md',
+    '05-landing-copy.md',
+    '06-semantics-seed.xlsx',
+    '07-advertising-plan.md',
+    '08-xmind-customer-map.mm',
+    '09-unit-economics.md',
+    '10-analytics-setup.md'
+  ];
+  for (const file of files) {
+    assert.equal(exists('marketing', 'bollywood-v1', file), true, `missing marketing file: ${file}`);
+  }
+  assert.ok(fs.statSync(path.join(root, 'marketing', 'bollywood-v1', '06-semantics-seed.xlsx')).size > 5000);
+  assert.ok(read('marketing', 'bollywood-v1', '08-xmind-customer-map.mm').includes('Звёзды Болливуда'));
+  assert.ok(read('site-src', 'sitemap.xml').includes('/campaigns/bollywood-test/'));
+  assert.doesNotMatch(read('site-src', 'sitemap.xml'), /variant=/);
+  assert.ok(read('site-src', 'robots.txt').includes('Sitemap:'));
+});

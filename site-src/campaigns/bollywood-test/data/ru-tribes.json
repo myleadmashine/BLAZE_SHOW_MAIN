@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "status": "awaiting-producer-approval",
+  "updatedAt": null,
+  "source": null,
+  "note": "Список родов для Батырской ветки должен быть утверждён продюсером. Пустой массив означает, что подсказки родов отключены. Не генерируйте и не дополняйте список автоматически.",
+  "fields": {
+    "groomTribe": {
+      "id": "groomTribe",
+      "label": "Ру рода жениха",
+      "placeholder": "Начните вводить название рода",
+      "required": false,
+      "allowCustom": true
+    },
+    "brideTribe": {
+      "id": "brideTribe",
+      "label": "Ру рода невесты",
+      "placeholder": "Начните вводить название рода",
+      "required": false,
+      "allowCustom": true
+    }
+  },
+  "options": [],
+  "approvedBy": null,
+  "approvedAt": null
+}
