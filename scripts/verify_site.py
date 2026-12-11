@@ -24,8 +24,6 @@ FORBIDDEN = [
     "Rukh",
     "RUKH",
     "Wistia 01",
-    "25 000",
-    "375 000",
     "750 000",
     "BLAZE MOMENT",
     "BLAZE SIGNATURE",
@@ -74,6 +72,15 @@ CAMPAIGN_VIDEO_IDS = [
 ]
 CAMPAIGN_SEO_TITLE = "Индийский флешмоб «Звёзды Болливуда» на свадьбу и праздник в Алматы | Blaze Show"
 CAMPAIGN_SEO_DESCRIPTION = "Закажите индийский флешмоб «Звёзды Болливуда» в Алматы. Яркое интерактивное шоу, участие гостей, Флеш-стол и Карнавал для свадьбы, Құдалық, юбилея и корпоратива."
+
+MAIN3_DIR = SITE / "campaigns" / "blaze-show-main-3"
+MAIN3_SEO_TITLE = "BLAZE SHOW — Звёзды Болливуда, батыры и шоу-программы на свадьбу в Алматы"
+MAIN3_SEO_DESCRIPTION = "Звёзды Болливуда, интерактивы с гостями, Флеш-стол, Карнавал, батыры и танцевальные шоу на свадьбы, Құдалық, юбилеи и корпоративы в Алматы. Подберите программу Blaze Show для своего праздника."
+MAIN3_CANONICAL = "https://myleadmashine.github.io/BLAZE_SHOW_MAIN/campaigns/blaze-show-main-3/"
+MAIN3_GALLERY_ORDER = [
+    "bollywood", "flash-table", "carnival", "batyrs", "antre", "kazakh",
+    "latina", "spanish", "lezginka", "classical", "boogie-woogie",
+]
 
 
 errors: list[str] = []
@@ -154,6 +161,7 @@ def main() -> None:
             errors.append(f"deploy parts are not valid base64: {error}")
 
     check_campaign()
+    check_main3()
     report()
 
 
@@ -229,6 +237,88 @@ def check_campaign() -> None:
         except json.JSONDecodeError as error:
             errors.append(f"ru-tribes.json is not valid JSON: {error}")
 
+
+
+def check_main3() -> None:
+    page = MAIN3_DIR / "index.html"
+    config = MAIN3_DIR / "config.js"
+    script = MAIN3_DIR / "app.js"
+    quiz = MAIN3_DIR / "quiz.js"
+    styles = MAIN3_DIR / "styles.css"
+    manifest = SITE / "assets" / "media" / "blaze-main-3" / "media-manifest.json"
+
+    check(page.is_file(), "main3 campaign page is missing: campaigns/blaze-show-main-3/index.html")
+    check(config.is_file(), "main3 campaign config is missing: campaigns/blaze-show-main-3/config.js")
+    check(script.is_file(), "main3 campaign UI script is missing: campaigns/blaze-show-main-3/app.js")
+    check(quiz.is_file(), "main3 campaign quiz script is missing: campaigns/blaze-show-main-3/quiz.js")
+    check(styles.is_file(), "main3 campaign stylesheet is missing: campaigns/blaze-show-main-3/styles.css")
+    check(manifest.is_file(), "main3 media manifest is missing: assets/media/blaze-main-3/media-manifest.json")
+    if not page.is_file() or not config.is_file() or not quiz.is_file():
+        return
+
+    html = page.read_text(encoding="utf-8")
+    cfg = config.read_text(encoding="utf-8")
+    quiz_text = quiz.read_text(encoding="utf-8")
+    campaign_text = "\n".join(
+        path.read_text(encoding="utf-8", errors="ignore")
+        for path in MAIN3_DIR.rglob("*")
+        if path.is_file() and path.suffix.lower() in {".html", ".css", ".js", ".json", ".txt", ".md"}
+    )
+
+    check(MAIN3_SEO_TITLE in html, "main3 SEO title is not exact")
+    check(MAIN3_SEO_DESCRIPTION in html, "main3 SEO description is not exact")
+    check(f'<link rel="canonical" href="{MAIN3_CANONICAL}">' in html, "main3 canonical URL is missing or incorrect")
+    check("ЗВЁЗДЫ БОЛЛИВУДА" in html, "main3 H1 copy is missing")
+    check("<iframe" not in html, "main3 HTML must not embed autoplaying iframes")
+    check("autoplay=1" not in html, "main3 HTML must not autoplay video")
+
+    check('sourceLabel: "BLAZE_SHOW_MAIN_3"' in cfg, "main3 lead source label is missing")
+    for price in ("от 125 000 ₸", "375 000 ₸", "899 000 ₸", "от 2 500 000 ₸"):
+        check(price in cfg, f"main3 package price is missing: {price}")
+    check("ВЫГОДНЫЙ ПАКЕТ" in cfg, "main3 Gold badge is missing")
+    check("hideUnapprovedPrices" not in cfg, "main3 must show approved prices")
+    for phrase in ("скидка 10", "Стоимость по запросу", "стоимость по запросу"):
+        check(phrase not in campaign_text, f"main3 must not contain: {phrase}")
+
+    check('submit: "Получить предложение в WhatsApp"' in cfg, "main3 quiz submit label is not exact")
+    check("data-copy" not in quiz_text, "main3 quiz must not offer copy result")
+    check("data-download" not in quiz_text, "main3 quiz must not offer download result")
+    check("utmText" not in quiz_text and "UTM:" not in quiz_text, "main3 WhatsApp message must not contain UTM")
+
+    for step_id in ("eventType", "guestCount", "eventDate", "package", "venue", "decision"):
+        check(f'id: "{step_id}"' in cfg, f"main3 quiz step is missing: {step_id}")
+    check("groomRuLabel" in cfg and "brideRuLabel" in cfg, "main3 Gold tribe fields are missing")
+    check("Помогите определиться" in cfg, "main3 package uncertainty option is missing")
+
+    positions = [cfg.find(f'id: "{category}"') for category in MAIN3_GALLERY_ORDER]
+    check(all(position >= 0 for position in positions), "main3 gallery category ids are missing")
+    check(positions == sorted(positions), "main3 gallery categories are out of the required order")
+
+    check("77002626425" not in campaign_text, "main3 must read WhatsApp number from central config")
+    check("api.telegram.org" not in campaign_text, "main3 must not call Telegram directly")
+    check("botToken" not in campaign_text, "main3 must not contain bot tokens")
+    check("дата забронирована" not in campaign_text.lower(), "main3 must not claim the date is booked")
+
+    for folder in (
+        "01-bollywood", "02-flash-table", "03-carnival", "04-batyrs", "05-antre",
+        "06-kazakh", "07-latina", "08-spanish", "09-lezginka", "10-classical",
+        "11-boogie-woogie",
+    ):
+        directory = SITE / "assets" / "media" / "blaze-main-3" / folder
+        check(directory.is_dir(), f"main3 media folder is missing: {folder}")
+        check(directory.is_dir() and any(directory.glob("*.webp")), f"main3 media folder has no WebP: {folder}")
+
+    if manifest.is_file():
+        try:
+            data = json.loads(manifest.read_text(encoding="utf-8"))
+            check(data.get("totals", {}).get("driveFiles") == 98, "main3 media manifest must inventory 98 Drive files")
+            check(data.get("totals", {}).get("folders") == 12, "main3 media manifest must inventory 12 folders")
+        except json.JSONDecodeError as error:
+            errors.append(f"main3 media manifest is not valid JSON: {error}")
+
+    sitemap = (SITE / "sitemap.xml")
+    if sitemap.is_file():
+        check("/campaigns/blaze-show-main-3/" in sitemap.read_text(encoding="utf-8"), "main3 route is missing from sitemap")
 
 
 def report() -> None:

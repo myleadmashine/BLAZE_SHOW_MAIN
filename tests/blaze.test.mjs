@@ -82,7 +82,7 @@ test('excluded Rukh material is absent everywhere', () => {
     ...walk(path.join(root, 'site-src')).filter(file => /\.(html|css|js)$/i.test(file)),
     ...walk(path.join(root, 'campaign-files')).filter(file => /\.(html|css|js)$/i.test(file))
   ];
-  const forbidden = ['Рух', 'Rukh', 'RUKH', 'Barocco', 'Baroque', 'The Art of the Moment', 'Live Show №1', 'Wistia 01', '25 000', '375 000', '750 000', 'BLAZE MOMENT', 'BLAZE SIGNATURE', 'BLAZE CELEBRATION', 'Усилить программу', 'Стоимость по запросу'];
+  const forbidden = ['Рух', 'Rukh', 'RUKH', 'Barocco', 'Baroque', 'The Art of the Moment', 'Live Show №1', 'Wistia 01', '750 000', 'BLAZE MOMENT', 'BLAZE SIGNATURE', 'BLAZE CELEBRATION', 'Усилить программу', 'Стоимость по запросу'];
   for (const file of files) {
     const content = fs.readFileSync(file, 'utf8');
     for (const phrase of forbidden) {
@@ -301,6 +301,129 @@ test('Batyr tribe model is separate and intentionally empty until approval', () 
   assert.equal(tribes.fields.brideTribe.label, 'Ру рода невесты');
   assert.deepEqual(tribes.options, []);
   assert.equal(tribes.status, 'awaiting-producer-approval');
+});
+
+/* ------------------------------------------------------------------ */
+/* BLAZE_SHOW_MAIN_3 campaign                                           */
+/* ------------------------------------------------------------------ */
+
+function loadMain3Config() {
+  const sandbox = { window: {} };
+  vm.runInNewContext(
+    read('site-src', 'campaigns', 'blaze-show-main-3', 'config.js'),
+    sandbox,
+    { filename: 'blaze-show-main-3/config.js' }
+  );
+  return sandbox.window.BLAZE_MAIN3_CONFIG;
+}
+
+const main3 = loadMain3Config();
+const main3Dir = path.join(root, 'site-src', 'campaigns', 'blaze-show-main-3');
+const main3Html = read('site-src', 'campaigns', 'blaze-show-main-3', 'index.html');
+const main3Quiz = read('site-src', 'campaigns', 'blaze-show-main-3', 'quiz.js');
+const main3Manifest = JSON.parse(read('site-src', 'assets', 'media', 'blaze-main-3', 'media-manifest.json'));
+
+test('main3 SEO title, description, canonical and H1 are exact', () => {
+  assert.ok(main3Html.includes('<title>BLAZE SHOW — Звёзды Болливуда, батыры и шоу-программы на свадьбу в Алматы</title>'));
+  assert.ok(main3Html.includes('content="Звёзды Болливуда, интерактивы с гостями, Флеш-стол, Карнавал, батыры и танцевальные шоу на свадьбы, Құдалық, юбилеи и корпоративы в Алматы. Подберите программу Blaze Show для своего праздника."'));
+  assert.ok(main3Html.includes('<link rel="canonical" href="https://myleadmashine.github.io/BLAZE_SHOW_MAIN/campaigns/blaze-show-main-3/">'));
+  assert.match(main3Html, /ЗВЁЗДЫ БОЛЛИВУДА/);
+  assert.equal(main3.seo.title, 'BLAZE SHOW — Звёзды Болливуда, батыры и шоу-программы на свадьбу в Алматы');
+  assert.equal((main3Html.match(/rel="canonical"/g) || []).length, 1);
+});
+
+test('main3 has six quiz steps and the approved flow', () => {
+  assert.equal(main3.quiz.steps.length, 6);
+  assert.deepEqual(
+    Array.from(main3.quiz.steps, step => step.id),
+    ['eventType', 'guestCount', 'eventDate', 'package', 'venue', 'decision']
+  );
+  const eventType = main3.quiz.steps.find(step => step.id === 'eventType');
+  assert.equal(eventType.options.length, 10);
+  assert.ok(eventType.options.every(option => option.image && option.alt));
+  const guests = main3.quiz.steps.find(step => step.id === 'guestCount');
+  assert.equal(guests.options.length, 6);
+  const eventDate = main3.quiz.steps.find(step => step.id === 'eventDate');
+  assert.ok(eventDate.startTimeLabel && eventDate.showTimeLabel);
+  const pkg = main3.quiz.steps.find(step => step.id === 'package');
+  assert.ok(pkg.interactives.some(option => option.id === 'flash-table'));
+  assert.ok(pkg.interactives.some(option => option.exclusive === true));
+  assert.equal(main3.quiz.contacts.submit, 'Получить предложение в WhatsApp');
+  assert.ok(main3.quiz.contacts.groomRuLabel);
+  assert.ok(main3.quiz.contacts.brideRuLabel);
+});
+
+test('main3 prices, Gold badge and source label are exact', () => {
+  assert.equal(main3.pricing.silverFrom, 125000);
+  assert.equal(main3.pricing.danceNumberPrice, 125000);
+  assert.equal(main3.pricing.minimumDanceCount, 3);
+  assert.equal(main3.pricing.silverDanceBundle, 375000);
+  assert.equal(main3.pricing.goldPrice, 899000);
+  assert.equal(main3.pricing.platinumFrom, 2500000);
+  assert.equal(main3.pricing.packages.length, 3);
+  assert.deepEqual(Array.from(main3.pricing.packages, item => item.id), ['silver', 'gold', 'platinum']);
+  assert.equal(main3.pricing.packages[1].badge, 'ВЫГОДНЫЙ ПАКЕТ');
+  assert.equal(main3.pricing.hideUnapprovedPrices, undefined);
+  assert.equal(main3.campaign.sourceLabel, 'BLAZE_SHOW_MAIN_3');
+  assert.equal(/скидка 10|стоимость по запросу/i.test(JSON.stringify(main3)), false);
+});
+
+test('main3 WhatsApp message has no UTM and no copy/download buttons', () => {
+  assert.ok(main3Quiz.includes("'ЗАЯВКА BLAZE SHOW'"));
+  assert.ok(main3Quiz.includes('Источник: ${lead.sourceLabel}'));
+  assert.equal(main3Quiz.includes('UTM:'), false);
+  assert.equal(/utmText/.test(main3Quiz), false);
+  assert.equal(/data-copy|data-download/.test(main3Quiz), false);
+  assert.equal(/window\.open\(|location\.href\s*=\s*url/.test(main3Quiz), false);
+  assert.ok(main3.quiz.result.bookedNote.includes('не считается забронированной'));
+});
+
+test('main3 gallery has 11 categories in the required order', () => {
+  const order = ['bollywood', 'flash-table', 'carnival', 'batyrs', 'antre', 'kazakh', 'latina', 'spanish', 'lezginka', 'classical', 'boogie-woogie'];
+  const categoryIds = Array.from(main3.gallery.categories.filter(item => item.id !== 'all'), item => item.id);
+  assert.deepEqual(categoryIds, order);
+  assert.equal(main3.gallery.items.length >= 30, true);
+  for (const item of main3.gallery.items) {
+    const relative = item.src.replace(/^(\.\.\/)+/, '');
+    assert.equal(exists('site-src', ...relative.split('/')), true, `missing main3 gallery image: ${item.src}`);
+  }
+});
+
+test('main3 media manifest inventories 98 Drive files and excludes restricted folders', () => {
+  assert.equal(main3Manifest.totals.folders, 12);
+  assert.equal(main3Manifest.totals.driveFiles, 98);
+  assert.equal(main3Manifest.totals.excludedFiles, 20);
+  assert.equal(main3Manifest.items.some(item => item.category === 'x-rukh'), true);
+  assert.equal(main3Manifest.items.some(item => item.category === 'x-barocco'), true);
+  assert.equal(main3Manifest.items.filter(item => item.category === 'x-rukh').every(item => item.included === false), true);
+  assert.equal(main3Manifest.items.filter(item => item.category === 'x-barocco').every(item => item.included === false), true);
+});
+
+test('main3 marketing package contains eight documents and a mind map', () => {
+  const files = [
+    '01-audience-jtbd.md',
+    '02-offer-positioning.md',
+    '03-landing-structure-cjm.md',
+    '04-copy-messaging.md',
+    '05-media-inventory.md',
+    '06-quiz-analytics.md',
+    '07-advertising-plan.md',
+    '08-publishing-checklist.md',
+    '09-customer-map.mm'
+  ];
+  for (const file of files) {
+    assert.equal(exists('marketing', 'blaze-show-main-3', file), true, `missing marketing file: ${file}`);
+  }
+  assert.ok(read('marketing', 'blaze-show-main-3', '09-customer-map.mm').includes('BLAZE_SHOW_MAIN_3'));
+  assert.ok(read('site-src', 'sitemap.xml').includes('/campaigns/blaze-show-main-3/'));
+});
+
+test('main3 does not publish restricted or invented material', () => {
+  const joined = walk(main3Dir).filter(file => /\.(html|css|js|json|txt|md)$/i.test(file))
+    .map(file => fs.readFileSync(file, 'utf8')).join('\n');
+  for (const phrase of ['api.telegram.org', 'botToken', '77002626425', 'Рух', 'Barocco', 'Baroque', 'Стоимость по запросу']) {
+    assert.equal(joined.includes(phrase), false, `${phrase} found in main3`);
+  }
 });
 
 test('marketing package and crawl files exist', () => {
