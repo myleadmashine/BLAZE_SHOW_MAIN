@@ -418,6 +418,28 @@ test('main3 marketing package contains eight documents and a mind map', () => {
   assert.ok(read('site-src', 'sitemap.xml').includes('/campaigns/blaze-show-main-3/'));
 });
 
+test('main3 sales project includes audience, offer, media, tracking and QA documents', () => {
+  const files = [
+    '01-audience-and-objections.md',
+    '02-offer-and-usp.md',
+    '03-sales-copy.md',
+    '04-content-matrix.md',
+    '05-media-manifest.csv',
+    '06-tracking-plan.md',
+    '07-seo-and-semantics.md',
+    '08-test-and-qa-report.md',
+    'tracking-plan.md',
+    '10-sales-content-map.mm'
+  ];
+  for (const file of files) {
+    assert.equal(exists('marketing', 'blaze-show-main-3', file), true, `missing sales project file: ${file}`);
+  }
+  assert.ok(read('marketing', 'blaze-show-main-3', '05-media-manifest.csv').includes('1o_d0E2IVHksaGbW5eYLikg1r8ZJB58qn'));
+  assert.ok(read('marketing', 'blaze-show-main-3', '05-media-manifest.csv').includes('1Uwgw4H63icdAyCDCQTN-lrHfWUQ8jTlC'));
+  assert.ok(read('marketing', 'blaze-show-main-3', '10-sales-content-map.mm').includes('BLAZE_SHOW_MAIN_3'));
+  assert.ok(read('marketing', 'blaze-show-main-3', '10-sales-content-map.mm').includes('Индия 2023'));
+});
+
 test('main3 does not publish restricted or invented material', () => {
   const joined = walk(main3Dir).filter(file => /\.(html|css|js|json|txt|md)$/i.test(file))
     .map(file => fs.readFileSync(file, 'utf8')).join('\n');

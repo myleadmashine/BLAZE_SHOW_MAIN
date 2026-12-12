@@ -29,7 +29,7 @@
 
   <link rel="icon" href="../../assets/media/blaze-logo.webp" type="image/webp">
   <link rel="apple-touch-icon" href="../../assets/media/blaze-logo.webp">
-  <link rel="preload" as="image" href="../../assets/media/blaze-main-3/01-bollywood/hero-panel.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="../../assets/media/blaze-main-3/01-bollywood/hero-horizontal.webp" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://fast.wistia.net">
@@ -91,30 +91,31 @@
   <main id="main">
     <!-- 01. HERO -->
     <section class="hero" id="hero">
+      <div class="hero-bg" aria-hidden="true">
+        <picture>
+          <source media="(max-width: 760px)" srcset="../../assets/media/blaze-main-3/01-bollywood/hero-mobile.webp">
+          <img class="hero-photo" src="../../assets/media/blaze-main-3/01-bollywood/hero-horizontal.webp" width="1536" height="1024" alt="" fetchpriority="high" decoding="async">
+        </picture>
+        <span class="hero-shade"></span>
+      </div>
       <div class="hero-copy-wrap">
         <div class="container hero-grid">
           <div class="hero-copy">
             <p class="eyebrow light">BLAZE SHOW · АЛМАТЫ</p>
             <h1>ЗВЁЗДЫ БОЛЛИВУДА <span>В АЛМАТЫ</span></h1>
             <p class="hero-utp">Пригласите шоу болливудских звёзд на свой праздник — и превратите гостей в участников яркого индийского шоу!</p>
-            <p class="hero-lead">Чтобы гости не скучали за столами, а вечер обсуждали ещё долго после последнего танца. Артисты берут внимание зала на себя — вам остаётся праздновать вместе со всеми.</p>
+            <p class="hero-lead">Живая индийская атмосфера, яркое сценическое выступление и интерактив, к которому хочется присоединиться. Вечер, где гости не просто наблюдают за шоу, а становятся частью происходящего.</p>
             <p class="hero-formats">Для свадеб, Құдалық, юбилеев, дней рождения и корпоративов.</p>
             <div class="hero-actions">
-              <button class="button button-gold" type="button" data-open-quiz data-source="hero">Хочу вечер, который запомнят</button>
-              <a class="button button-ghost" href="#show" data-source="hero-video">Посмотреть, как это выглядит</a>
+              <button class="button button-gold" type="button" data-open-quiz data-source="hero">Подобрать программу для моего праздника</button>
+              <a class="button button-ghost" href="#show" data-source="hero-video">Посмотреть выступление</a>
             </div>
-            <p class="hero-note"><span aria-hidden="true">✦</span> 6 вопросов · 2 минуты · без обязательного звонка. Участие гостей добровольное.</p>
-          </div>
-          <div class="hero-media">
-            <figure class="hero-figure">
-              <img src="../../assets/media/blaze-main-3/01-bollywood/hero-panel.webp" width="636" height="600" alt="Артисты и гости шоу «Звёзды Болливуда» BLAZE SHOW в Алматы" fetchpriority="high">
-              <figcaption>«Звёзды Болливуда» · реальный кадр программы</figcaption>
-            </figure>
             <div class="hero-badges">
               <span>Живой интерактив</span>
               <span>Участие гостей</span>
               <span>4 батыра</span>
             </div>
+            <p class="hero-note"><span aria-hidden="true">✦</span> 6 вопросов · 2 минуты · без обязательного звонка. Участие гостей добровольное.</p>
           </div>
         </div>
         <div class="container hero-bottom">
@@ -134,22 +135,23 @@
     <section class="offer section-pad" id="offer">
       <div class="container offer-grid">
         <div class="offer-copy">
-          <p class="eyebrow">ЗНАКОМАЯ КАРТИНА?</p>
-          <h2>Красивый банкет.<br><em>Пустой танцпол.</em></h2>
-          <p class="offer-lead">Зал выбран, меню согласовано, ведущий работает. Но к середине вечера гости снова сидят по компаниям: старшие устали, молодёжь смотрит в телефоны. И вы ловите себя на мысли: «Неужели это всё?»</p>
-          <p class="offer-sub">Дело не в гостях и не в вашем выборе. Просто между тостами нет момента, в который хочется включиться. Мы создаём этот момент: артисты выходят первыми, показывают простые движения и превращают зал в одну команду — без принуждения и неловкости.</p>
+          <p class="eyebrow">ГЛАВНЫЙ ПРОДУКТ · ЗВЁЗДЫ БОЛЛИВУДА</p>
+          <h2>Пусть ваш праздник<br><em>превратится в настоящий Болливуд!</em></h2>
+          <p class="offer-lead">Представьте: начинается яркое индийское выступление, артисты захватывают внимание зала, музыка задаёт настроение, а затем гости сами начинают повторять движения и подключаться к общей танцевальной сцене.</p>
+          <p class="offer-sub">Не нужно иметь танцевальный опыт. Движения показывают на месте, участие добровольное, а механика подстраивается под формат мероприятия.</p>
           <div class="offer-actions">
-            <button class="button button-gold" type="button" data-open-quiz data-source="offer">Хочу, чтобы гости включились</button>
+            <button class="button button-gold" type="button" data-open-quiz data-source="offer">Хочу такой праздник</button>
             <a class="button button-outline" href="#show" data-source="offer-video">Сначала посмотреть</a>
           </div>
           <p class="offer-accent">Праздник, который запоминают не по меню.</p>
         </div>
         <div class="offer-benefits">
-          <article><h3>Гости включены</h3><p>Не наблюдают со стороны, а участвуют: кто-то в кругу, кто-то со своего места.</p></article>
-          <article><h3>Вам не нужно уговаривать</h3><p>Артисты сами собирают внимание. Вы в этот момент — гость на своём празднике.</p></article>
-          <article><h3>Никто не выглядит смешно</h3><p>Простые движения, добровольное участие и никакого «выходите все на сцену».</p></article>
-          <article><h3>Статус без пафоса</h3><p>Костюмы, музыка и пластика, уместные и на свадьбе, и на юбилее.</p></article>
-          <article><h3>Кадры, которые хочется показать</h3><p>Общий танец, эмоции гостей и финал, который останется в видео и памяти.</p></article>
+          <article><h3>Яркое начало</h3><p>Выход артистов сразу переключает внимание зала с телефонов и разговоров на сцену.</p></article>
+          <article><h3>Вовлечение гостей</h3><p>Гости не остаются зрителями: кто-то выходит в круг, кто-то подключается со своего места.</p></article>
+          <article><h3>Понятные движения</h3><p>Никакой хореографии наизусть. Артисты показывают простые движения в ритме.</p></article>
+          <article><h3>Участие со своих мест</h3><p>Не нужно выходить на сцену или вставать перед всем залом — формат комфортен и для старших.</p></article>
+          <article><h3>Совместный финал</h3><p>Обе стороны праздника танцуют вместе — момент, который объединяет гостей.</p></article>
+          <article><h3>Фото и видео</h3><p>Общий круг, эмоции и финал остаются в качественных кадрах на память.</p></article>
           <p class="micro-note">Мы не обещаем, что выйдут танцевать все. Формат строится так, чтобы участие было добровольным и комфортным — и для гостей, и для вас.</p>
         </div>
       </div>
@@ -205,14 +207,14 @@
         <div class="section-head section-head--wide">
           <div>
             <p class="eyebrow light">ИНТЕРАКТИВ · ФЛЕШ-СТОЛ</p>
-            <h2>Две стороны зала.<br><em>Одна команда к финалу.</em></h2>
+            <h2>Две стороны праздника.<br><em>Одна большая команда!</em></h2>
           </div>
-          <p class="section-note light">Знакомо: гости жениха и невесты сидят отдельно, общаются внутри своих компаний, а общий разговор начинается только после третьего тоста. Флеш-стол ломает эти границы.</p>
+          <p class="section-note light">Знакомая ситуация: гости со стороны жениха сидят отдельно, гости со стороны невесты — отдельно. Многие знакомятся только за столом.</p>
         </div>
         <div class="split-media">
           <div class="video-stage video-stage--wide" id="interactive-video" data-label="Флеш-стол и Карнавал"></div>
           <div class="split-copy">
-            <p>Формат «стенка на стенку»: две стороны включаются в игровое соперничество, поддерживают своих и начинают болеть за общий результат. К финалу зал уже не делится на «своих» и «чужих».</p>
+            <p>Флеш-стол меняет эту атмосферу. Мы запускаем интерактив, в котором участники разных сторон включаются в игровое соперничество и показывают, кто зажжёт ярче. Формат «стенка на стенку»: гости соревнуются, поддерживают друг друга и становятся частью общего веселья.</p>
             <div class="mini-grid" id="flash-table-grid"></div>
             <button class="button button-gold" type="button" data-open-quiz data-source="flash-table" data-interest="flash-table">Хочу, чтобы стороны подружились</button>
           </div>
@@ -225,9 +227,9 @@
       <div class="container carnival-grid">
         <div class="carnival-copy">
           <p class="eyebrow">ИНТЕРАКТИВ · КАРНАВАЛ</p>
-          <h2>Есть гости, которых<br><em>не вытащить в круг?</em></h2>
-          <p class="carnival-lead">Карнавал начинается мягче: не с «выходите танцевать», а с общего действия, в котором легко сделать первый шаг. Включиться проще даже тем, кто обычно остаётся за столом.</p>
-          <p>Этот блок меняет настроение вечера: гости знакомятся, смеются и перестают быть зрителями. А вы получаете паузу, в которой не нужно никого развлекать.</p>
+          <h2>Раскрепостите гостей —<br><em>пусть праздник оживёт!</em></h2>
+          <p class="carnival-lead">Карнавал помогает гостям раскрыться, познакомиться друг с другом и почувствовать себя частью общего события.</p>
+          <p>Добавьте в программу момент, когда люди не просто сидят за столами, а общаются, двигаются и получают удовольствие от происходящего.</p>
           <button class="button button-gold" type="button" data-open-quiz data-source="carnival" data-interest="carnival">Хочу Карнавал</button>
           <p class="micro-note">Только реальные фото и видео Карнавала. Продолжительность и место в программе согласуем с таймингом вечера.</p>
         </div>
@@ -243,9 +245,9 @@
         <div class="section-head section-head--wide">
           <div>
             <p class="eyebrow light">БАТЫРЫ</p>
-            <h2>Первое впечатление<br><em>начинается со входа.</em></h2>
+            <h2>Как встретить гостей так,<br><em>чтобы они сразу почувствовали масштаб праздника?</em></h2>
           </div>
-          <p class="section-note light">Гости приезжают за час до банкета. Именно в эти минуты формируется ощущение масштаба: встречают ли их просто сотрудники площадки — или четыре батыра в национальных костюмах, которые задают тон всему вечеру.</p>
+          <p class="section-note light">Четыре батыра в выразительных национальных костюмах встречают гостей за час до начала мероприятия. Образы напоминают национальных героев и создают торжественную атмосферу ещё до того, как гости займут свои места.</p>
         </div>
         <div class="batyr-layout">
           <div class="video-stage video-stage--batyr" id="batyr-video" data-label="Батыры"></div>
@@ -265,7 +267,7 @@
         <div class="section-head">
           <div>
             <p class="eyebrow">ТАНЦЕВАЛЬНЫЕ ПРОГРАММЫ</p>
-            <h2>Семь направлений.<br><em>Семь способов управлять настроением.</em></h2>
+            <h2>От эффектного открытия<br><em>до финального акцента вечера</em></h2>
           </div>
           <p class="section-note">Один номер открывает вечер, другой делает паузу ярче, третий ставит финальный акцент. Собираем программу не по прайсу, а по сценарию вашего вечера.</p>
         </div>
@@ -282,14 +284,27 @@
       <div class="container intl-grid">
         <div>
           <p class="eyebrow light">МЕЖДУНАРОДНЫЙ ОПЫТ</p>
-          <h2>География,<br><em>которой можно доверять.</em></h2>
-          <p class="intl-lead">Артисты Blaze Show участвовали в культурных мероприятиях в Китае, Германии, Австрии и Украине. В 2023 году — в Индии. Для вас это значит не обещание, а опыт работы на разных площадках и с разной публикой.</p>
-          <p class="micro-note light">Мы не публикуем имена, дипломы, награды и детали мероприятий без подтверждения. Точные площадки и фотографии поездок добавляем после проверки прав.</p>
+          <h2>Артисты, которые<br><em>представляли Казахстан за рубежом.</em></h2>
+          <p class="intl-lead">Профессиональный состав Blaze Show участвовал в культурных мероприятиях за пределами Казахстана: Китай, Германия, Австрия, Украина. В 2023 году артисты выступили в Индии, в Нью-Дели. Для вас это не обещание, а опыт работы на разных площадках и с разной публикой.</p>
+          <p class="micro-note light">Имена, дипломы и награды публикуем только после подтверждения. На фото — реальные кадры из Индии: сцена, площадка и поездка артистов.</p>
           <div class="section-cta">
             <button class="button button-gold" type="button" data-open-quiz data-source="international">Обсудить программу</button>
           </div>
         </div>
         <div class="facts-grid" id="intl-facts"></div>
+      </div>
+      <div class="container india-proof" id="india">
+        <div class="section-head section-head--wide">
+          <div>
+            <p class="eyebrow light">ИНДИЯ · 2023 · РЕАЛЬНЫЕ КАДРЫ</p>
+            <h2>Мы были там.<br><em>Вот доказательства.</em></h2>
+          </div>
+          <p class="section-note light">Это реальные кадры, а не обещания «когда-нибудь». Видео и фотографии с выступления в Нью-Дели: сцена, костюмы, посольская площадка и поездка к Тадж-Махалу.</p>
+        </div>
+        <div class="india-layout">
+          <div class="video-stage video-stage--wide" id="india-video" data-label="Индия · 2023"></div>
+          <div class="india-gallery" id="india-gallery"></div>
+        </div>
       </div>
     </section>
 
@@ -299,9 +314,9 @@
         <div class="section-head">
           <div>
             <p class="eyebrow">ФОТОГАЛЕРЕЯ</p>
-            <h2>Посмотрите<br><em>на реальный зал.</em></h2>
+            <h2>Посмотрите<br><em>как это выглядит.</em></h2>
           </div>
-          <p class="section-note">Не стоковые улыбки и не рендеры. Кадры с мероприятий: костюмы, эмоции гостей, общий круг. Откройте категорию, чтобы понять, как это будет выглядеть у вас.</p>
+          <p class="section-note">Кадры программы: костюмы, эмоции гостей, общий круг. Откройте категорию, чтобы понять, как это будет выглядеть у вас.</p>
         </div>
         <div class="gallery-toolbar">
           <div class="filter-row" id="gallery-filters" role="tablist" aria-label="Категории фотографий"></div>
@@ -324,9 +339,9 @@
         <div class="section-head section-head--wide">
           <div>
             <p class="eyebrow" data-cfg="reviews.eyebrow">ВИДЕООТЗЫВЫ</p>
-            <h2 data-cfg="reviews.title">Три отзыва.<br><em>Без сценария.</em></h2>
+            <h2 data-cfg="reviews.title">Пять видео.<br><em>Без сценария.</em></h2>
           </div>
-          <p class="section-note" data-cfg="reviews.lead">Гости после индийского флешмоба. Мы не публикуем вымышленные имена и тексты — только реальные видео с разрешением.</p>
+          <p class="section-note" data-cfg="reviews.lead">Реальные отзывы гостей и кадры из Индии — в одной карусели. Мы не публикуем вымышленные имена и тексты: только видео с разрешением.</p>
         </div>
         <div class="reviews-shell">
           <button class="slider-arrow" type="button" id="reviews-prev" aria-label="Предыдущий отзыв">←</button>
@@ -344,9 +359,9 @@
         <div class="section-head section-head--wide">
           <div>
             <p class="eyebrow light">ВИДЕО BLAZE SHOW</p>
-            <h2>Ещё несколько минут<br><em>из реальных вечеров.</em></h2>
+            <h2>Четыре ролика.<br><em>Один и тот же эффект.</em></h2>
           </div>
-          <p class="section-note light">Общие ролики Blaze Show: индийский флешмоб и участие гостей. Видео открывается по нажатию и останавливает предыдущее.</p>
+          <p class="section-note light">Реальные записи разных вечеров: общий индийский флешмоб, участие гостей, ресторан и батл. Видео открывается по нажатию и останавливает предыдущее.</p>
         </div>
         <div class="video-stage video-stage--wide" id="general-video" data-label="Видео Blaze Show"></div>
       </div>
@@ -398,7 +413,7 @@
           <p class="eyebrow light">ПОДБОР ПРОГРАММЫ</p>
           <h2>6 вопросов —<br><em>и у вас будет предложение, а не прайс.</em></h2>
           <div class="quiz-host">
-            <img src="../../assets/media/blaze-main-3/01-bollywood/hero-panel.webp" width="636" height="600" alt="Атмосфера шоу «Звёзды Болливуда» BLAZE SHOW" loading="lazy">
+            <img src="../../assets/media/blaze-main-3/00-host/yuri-producer.webp" width="378" height="491" alt="Юрий, продюсер Blaze Show" loading="lazy">
             <div>
               <strong>Юрий</strong>
               <span>продюсер BLAZE SHOW</span>
@@ -411,7 +426,7 @@
             <li>Можно выбрать несколько интерактивов</li>
             <li>Ответы сохраняются — можно вернуться позже</li>
           </ul>
-          <p class="micro-note light">Без спама и навязчивых звонков. Контакты нужны, чтобы продюсер проверил дату и вернулся с предложением.</p>
+          <p class="micro-note light">Без спама и автоматических звонков. Контакты нужны, чтобы продюсер проверил дату и вернулся с предложением.</p>
         </div>
         <div class="quiz-card" id="quiz-card" aria-live="polite"></div>
       </div>

@@ -286,6 +286,10 @@
       const src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;
       return `<iframe src="${src}" title="${esc(item.title || 'Видео Blaze Show')}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>`;
     }
+    if (item.provider === 'drive') {
+      const src = `https://drive.google.com/file/d/${encodeURIComponent(id)}/preview`;
+      return `<iframe src="${src}" title="${esc(item.title || 'Видео Blaze Show')}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
+    }
     return '';
   }
 
@@ -343,6 +347,7 @@
       if (this.loaded) this.loaded = false;
       const item = this.items[this.index];
       if (!item) return;
+      this.root.classList.toggle('playlist-wide', this.variant === 'wide');
       const frame = frameMarkup(item, this.label, this.index, this.items.length);
       const bar = barMarkup(item, this.index, this.items.length);
       if (this.variant === 'wide') {
@@ -894,6 +899,20 @@
       </article>`).join('');
   }
 
+  function renderIndia() {
+    const data = campaign.international?.india;
+    if (!data) return;
+    const stage = $('#india-video');
+    if (stage && data.video) new VideoStage(stage, [data.video], 'Индия · 2023');
+    const grid = $('#india-gallery');
+    if (!grid) return;
+    grid.innerHTML = (data.photos || []).map(photo => `
+      <figure class="india-photo${photo.orientation === 'wide' ? ' is-wide' : ''}">
+        <img src="${esc(photo.src)}" alt="${esc(photo.alt || '')}" loading="lazy" decoding="async">
+        <figcaption>${esc(photo.caption || '')}</figcaption>
+      </figure>`).join('');
+  }
+
   /* ---------- monthly slots (Asia/Almaty) ---------- */
   function renderMonthly() {
     const box = $('#month-note');
@@ -1033,6 +1052,7 @@
     renderDances();
     renderBatyrs();
     renderInternational();
+    renderIndia();
     renderMonthly();
     setupScrollProgress();
     renderFaq();
