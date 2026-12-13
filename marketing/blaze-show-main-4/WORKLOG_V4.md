@@ -78,4 +78,15 @@ Do not silently substitute random images, old selected WebP files or guessed vid
 No publication has been attempted.
 
 
-Final implementation commit before this worklog update: `b9b2ae92365b2d80cd9cc44bcc283fe5ab71a1ff`.
+Latest implementation commit before this worklog update: `c70098cb7374d36e6214f7e21a612f40068900bc`.
+
+
+## Structural verification — 2026-12-13
+
+- `config.js`, `app.js`, and `quiz.js`: JavaScript syntax parse passed.
+- HTML structural scan: no duplicate element IDs; requested hero → hall video → batyrs → offer → restaurant video order confirmed.
+- All 47 local media URL references found in page/config/quiz resolve to files in the repository tree.
+- Independent v4 campaign/storage names confirmed; no remaining v3 path or campaign namespace references in v4 page/config/app/quiz.
+- Six quiz steps confirmed; agreed package price values confirmed; no discount wording or `Құдалық` label remains in v4 page/config/quiz.
+- Git comparison against the original `main` base shows changes confined to the v4 marketing folder, v4 page/media folder, and v4 static test file. No v3 or main files changed.
+- `node --test`, `scripts/build_site.py`, `scripts/verify_site.py`, browser/Playwright checks have **not** been executed in this environment. The static checks above are not a substitute for them.
