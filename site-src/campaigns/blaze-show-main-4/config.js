@@ -96,7 +96,7 @@ window.BLAZE_MAIN4_CONFIG = {
 
   videos: {
 heroCarousel:[{provider:"youtube",id:"xv1-sr-89ms",title:"Звёзды Болливуда",caption:"Главный фрагмент индийской программы",poster:"../../assets/media/blaze-main-4/01-bollywood/hero-horizontal.webp",aspectRatio:"16 / 9",enabled:true},{provider:"wistia",id:"oisn3re9ac",title:"Флеш-стол",caption:"Интерактив с гостями",poster:"../../assets/media/blaze-main-4/02-flash-table/flash-table-01.webp",aspectRatio:"9 / 16",enabled:true},{provider:"wistia",id:"altx9zuxu2",title:"Карнавал",caption:"Интерактив для всего зала",poster:"../../assets/media/blaze-main-4/03-carnival/carnival-01.webp",aspectRatio:"9 / 16",enabled:true}],
-hall:[{provider:"drive",id:"1Zy_EC280N6vYqJextPMl5JFDxu0Qenal",title:"Звёзды Болливуда: общий зал и участие гостей",caption:"Горизонтальный ролик · заявленное соотношение 16:9 по медиаманифесту",poster:"../../assets/media/blaze-main-4/01-bollywood/bollywood-guests.webp",aspectRatio:"16 / 9",enabled:true}],
+hall:[{provider:"drive",id:"1Zy_EC280N6vYqJextPMl5JFDxu0Qenal",title:"Звёзды Болливуда: общий зал и участие гостей",caption:"Горизонтальный ролик · заявленное соотношение 16:9 по медиаманифесту",poster:"../../assets/media/blaze-main-4/01-bollywood/hero-horizontal.webp",aspectRatio:"16 / 9",enabled:true}],
 restaurant:[{provider:"drive",id:"1icfYY_yil5xXlDEQp5OZ8QBkO2TU3Gue",title:"Звёзды Болливуда в ресторане",caption:"БЛЭЙЗ Видео Звёзды Болливуда ресторан Сят.mp4",poster:"../../assets/media/blaze-main-4/01-bollywood/bollywood-stage.webp",aspectRatio:"16 / 9",enabled:true}],
     heroBackground: {
       provider: "youtube",
@@ -291,11 +291,7 @@ restaurant:[{provider:"drive",id:"1icfYY_yil5xXlDEQp5OZ8QBkO2TU3Gue",title:"Зв
     title: "Артисты, которые<br><em>представляли Казахстан за рубежом.</em>",
     lead: "Нам выпала честь представлять Казахстан на международной площадке в Нью-Дели. Октябрь 2023 года. Официальный приём Посольства Республики Казахстан в Индии по случаю Дня Республики Казахстан. Отель ITC Maurya.",
     facts: [
-      { value: "Китай", label: "культурные мероприятия" },
-      { value: "Германия", label: "культурные мероприятия" },
-      { value: "Австрия", label: "культурные мероприятия" },
-      { value: "Украина", label: "культурные мероприятия" },
-      { value: "Индия", label: "выступление, 2023 год" }
+      { value: "Нью-Дели, Индия", label: "Официальный приём Посольства Республики Казахстан · октябрь 2023" }
     ],
     note: "Имена, дипломы и награды публикуем только после подтверждения. На фото — реальные кадры из Индии: сцена, площадка и поездка артистов.",
     india: {
@@ -398,7 +394,7 @@ restaurant:[{provider:"drive",id:"1icfYY_yil5xXlDEQp5OZ8QBkO2TU3Gue",title:"Зв
 
   gallery: {
     eyebrow: "ФОТОГАЛЕРЕЯ",
-    title: "Посмотрите<br><em>как это выглядит.</em>",
+    title: "Blaze Show<br><em>на сцене и среди гостей.</em>",
     lead: "Кадры программы: костюмы, эмоции гостей, общий круг. Откройте категорию, чтобы понять, как это будет выглядеть у вас.",
     note: "Часть фотографий содержит прежний логотип Blaze Show. Новый логотип на них не накладывается.",
     cta: "Хочу так же",

@@ -379,10 +379,10 @@
     return {
       id: `blaze-main3-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
       createdAt: new Date().toISOString(),
-      campaign: cfg.campaign?.id || 'blaze-show-main-3',
+      campaign: cfg.campaign?.id || 'blaze-show-main-4',
       campaignName: cfg.campaign?.name || 'Звёзды Болливуда в Алматы',
       sourceLabel: cfg.campaign?.sourceLabel || 'BLAZE_SHOW_MAIN_4',
-      source: state.source || 'blaze-show-main-3',
+      source: state.source || 'blaze-show-main-4',
       name: name.trim(),
       phone: phone.trim(),
       email: email.trim(),
@@ -447,7 +447,7 @@
       const response = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ lead, site: 'blaze-show', campaign: 'blaze-show-main-3' }),
+        body: JSON.stringify({ lead, site: 'blaze-show', campaign: 'blaze-show-main-4' }),
         signal: controller.signal
       });
       return { status: response.ok ? 'sent' : 'failed' };
