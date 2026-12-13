@@ -80,3 +80,27 @@ Obtain a complete export of the supplied Drive folder (original photos and video
 8. request visual approval before merging/publishing to `main`.
 
 No publication has been attempted.
+
+
+## v4 implementation — 2026-12-13
+
+- Created independent page source files under `site-src/campaigns/blaze-show-main-4/` (HTML, CSS, app.js, config.js, quiz.js).
+- Added a v4-owned media folder by reusing repository WebP media currently available in the v3 archive. This is a partial subset only; it is not described as the full Drive export.
+- Rebuilt the first screen as a split hero: campaign text and CTAs on the left, a video player on the right, selectable thumbnails underneath.
+- Added the large horizontal hall video directly after the hero, followed by the batyr section with its own switching player on the left and text on the right.
+- Added the restaurant video after the main offer text, plus the interactive sections, India photo lightbox controls, and a YouTube-based “Blaze Show в движении” carousel after the quiz.
+- Removed the discount mechanism and discount copy; preserved the package price points and 10% booking deposit language (deposit is not a discount).
+- Added empty, visible-in-code categories for Povara, Repeat, Rukh and Barocco; they intentionally show a “not connected yet” state rather than unrelated photos.
+- Corporate block is implemented but hidden until actual confirmed corporate/Oxana source photos can be connected.
+- Review block is hidden until real guest-spoken reviews are verified; show footage remains in video areas.
+- Increased producer photo display size in quiz styles.
+- Added a v4 static test file. JavaScript syntax parse passed for v4 app/config/quiz after fixes.
+- Browser/Playwright click testing and actual build/test scripts have not been run in this environment. Do not report them as passed.
+
+## Remaining before visual approval / publication
+
+- Obtain the Google Drive originals and verify all 107 manifest records visually, generate contact sheets, SHA-256 and perceptual hashes.
+- Verify the content and playback of the hall and restaurant videos (the IDs/aspect ratios currently come from the existing manifest only).
+- Connect confirmed corporate media and the requested complete Povara, Repeat, Rukh and Barocco photos.
+- Check the page at 1440, 1280, 1024, 768 and 390 px in a real browser; test every player selector, gallery filter, photo navigation, modal close, quiz and WhatsApp link.
+- Run `scripts/build_site.py`, `scripts/verify_site.py`, and `node --test` on the branch. Do not merge or publish until visual review.
